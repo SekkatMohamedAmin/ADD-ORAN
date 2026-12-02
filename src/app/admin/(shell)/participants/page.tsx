@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { getStoredAdminSeason, setStoredAdminSeason } from "@/lib/adminSeason";
 import ResetPasswordModal from "@/components/admin/ResetPasswordModal";
+import { DirectoryExcelModal } from "@/components/admin/DirectoryExcelModal";
 import {
   downloadInsuranceExcelClient,
   downloadInsurancePdfClient,
@@ -119,6 +120,7 @@ export default function ParticipantsPage() {
 
   // Export Assurance Modal State
   const [showExportModal, setShowExportModal] = useState(false);
+  const [showDirectoryModal, setShowDirectoryModal] = useState(false);
   const [exportSeason, setExportSeason] = useState(() => getStoredAdminSeason() || "");
   const [exportStatus, setExportStatus] = useState<"ACTIVE_PAID_ONLY" | "ALL">("ACTIVE_PAID_ONLY");
   const [exportAgeCategory, setExportAgeCategory] = useState<"" | "minor" | "adult">("");
@@ -255,6 +257,15 @@ export default function ParticipantsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowDirectoryModal(true)}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-mono font-medium shadow-md shadow-sky-600/25 transition cursor-pointer"
+            title={locale === "ar" ? "عرض وتصدير جدول الأعضاء والطاقم (Excel)" : "Voir le tableur Excel complet (Membres & Staff)"}
+          >
+            <FiFileSpreadsheet className="w-4 h-4 text-sky-100" />
+            <span>{locale === "ar" ? "جدول Excel (الكل)" : locale === "en" ? "Excel Sheet (All)" : "Liste Excel (Membres & Staff)"}</span>
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -878,6 +889,14 @@ export default function ParticipantsPage() {
           </div>
         </div>
       )}
+
+      {/* Interactive In-Website Excel Directory Modal (Members & Staff) */}
+      <DirectoryExcelModal
+        open={showDirectoryModal}
+        onClose={() => setShowDirectoryModal(false)}
+        seasons={seasons}
+        initialSeason={selectedSeason || ""}
+      />
     </div>
   );
 }

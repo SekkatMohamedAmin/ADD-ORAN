@@ -43,6 +43,16 @@ export async function POST(
         correctionReason = null;
         correctionFields = null;
 
+        if (
+          (registration.type === "STAFF" || Boolean(registration.participant.clubRole)) &&
+          !registration.participant.isStaff
+        ) {
+          await prisma.participant.update({
+            where: { id: registration.participantId },
+            data: { isStaff: true },
+          });
+        }
+
         if (!registration.participant.membershipCardNumber) {
           try {
             await ensureMembershipCardNumber(
@@ -131,6 +141,16 @@ export async function POST(
 
       case "ACTIVATE":
         updatedStatus = "ACTIVE";
+        if (
+          (registration.type === "STAFF" || Boolean(registration.participant.clubRole)) &&
+          !registration.participant.isStaff
+        ) {
+          await prisma.participant.update({
+            where: { id: registration.participantId },
+            data: { isStaff: true },
+          });
+        }
+
         if (!registration.participant.membershipCardNumber) {
           try {
             await ensureMembershipCardNumber(

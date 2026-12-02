@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
         });
       }
 
-      // Create Participant with Staff role
+      // Create Participant with requested Staff role (pending Admin approval before isStaff activates)
       const participant = await tx.participant.create({
         data: {
           userId: user.id,
@@ -117,7 +117,7 @@ export async function POST(request: NextRequest) {
           phone: cleanPhone,
           bloodType,
           clubRole,
-          isStaff: true,
+          isStaff: false,
           isMinor: false,
         },
       });
